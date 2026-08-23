@@ -1,0 +1,36 @@
+<view class="page-shell profile-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head">
+    <view class="icon-button" bindtap="back">‹</view>
+    <view class="page-title">个人中心</view>
+    <view class="head-spacer"></view>
+  </view>
+
+  <view class="profile-card">
+    <view class="profile-avatar"><image class="profile-avatar-image" src="/assets/branding/xiaojinbao-avatar.png" mode="aspectFill" /></view>
+    <view>
+      <view class="profile-name">{{state.profile.nickname || '新用户'}}</view>
+      <view class="page-subtitle">个人资金管理</view>
+    </view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu-row" bindtap="goAccounts"><text>账户管理</text><text>></text></view>
+    <view class="menu-row" bindtap="goBudget"><text>预算设置</text><text>></text></view>
+    <view class="menu-row" bindtap="goGoals"><text>储蓄目标</text><text>></text></view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu-row" bindtap="togglePrivacy">
+      <text>金额隐私模式</text>
+      <view class="switch {{state.privacyMode ? 'on' : ''}}"><view class="switch-dot"></view></view>
+    </view>
+    <view class="menu-row" bindtap="showLocalNotice"><text>数据与隐私</text><text>></text></view>
+    <view class="menu-row" bindtap="syncNow"><text>云端同步</text><text class="sync-state {{syncStatus}}">{{syncText}}</text></view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu-row danger" bindtap="resetDemo"><text>恢复示例数据</text><text>></text></view>
+  </view>
+  <view class="version">小金宝 · 个人账本版 1.2.1</view>
+</view>

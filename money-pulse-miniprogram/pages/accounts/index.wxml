@@ -1,0 +1,32 @@
+<view class="page-shell accounts-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head">
+    <view class="icon-button" bindtap="back">‹</view>
+    <view class="page-title">账户资产</view>
+    <view class="icon-button" bindtap="addAccount">＋</view>
+  </view>
+
+  <view class="asset-overview">
+    <view class="overview-label">净资产</view>
+    <view class="overview-value money">{{privacyMode ? '••••••' : '¥ ' + netWorth}}</view>
+    <view class="overview-grid">
+      <view><text>资产</text><text class="strong money">{{privacyMode ? '••••' : '¥' + assets}}</text></view>
+      <view><text>负债</text><text class="strong money">{{privacyMode ? '••••' : '¥' + liabilities}}</text></view>
+    </view>
+  </view>
+
+  <view class="section-head account-head">
+    <view class="section-title">我的账户</view>
+    <view class="section-link">点击账户可编辑余额</view>
+  </view>
+  <view class="account-list" wx:if="{{accounts.length}}">
+    <view class="account-row" wx:for="{{accounts}}" wx:key="id" data-id="{{item.id}}" bindtap="editAccount">
+      <view class="account-mark"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view>
+      <view class="account-main"><view>{{item.name}}</view><text>{{item.typeName}}</text></view>
+      <view class="account-value money {{item.balance < 0 ? 'amount-down' : ''}}">
+        {{privacyMode ? '••••' : (item.balance < 0 ? '-' : '') + '¥' + item.balanceText}}
+      </view>
+    </view>
+  </view>
+  <view wx:else class="card empty-state"><view class="empty-mark">+</view><view>添加账户后开始计算总资金</view></view>
+</view>

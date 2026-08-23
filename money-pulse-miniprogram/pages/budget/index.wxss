@@ -1,0 +1,13 @@
+.head-spacer { width: 72rpx; }
+.budget-overview { position: relative; overflow: hidden; padding: 32rpx; border: 1rpx solid rgba(255,255,255,0.96); border-radius: 16rpx; color: #283044; background: linear-gradient(128deg, #fbfdff 0%, #edf6ff 48%, #f0eefb 100%); box-shadow: 0 14rpx 38rpx rgba(72,82,120,0.09); }
+.budget-overview > text { color: #68748c; font-size: 22rpx; }
+.budget-overview > .strong { float: right; font-size: 34rpx; }
+.budget-track { height: 12rpx; margin-top: 28rpx; overflow: hidden; border-radius: 6rpx; background: rgba(83,94,143,0.13); }
+.budget-track view { height: 100%; background: linear-gradient(90deg, #80b8be, #8898bf, #a293b8); }
+.budget-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 30rpx; }
+.budget-stats view { text-align: center; border-right: 1rpx solid rgba(68,79,129,0.1); }
+.budget-stats view:last-child { border-right: 0; }
+.budget-stats text { display: block; color: #68748c; font-size: 20rpx; }
+.budget-stats .strong { display: block; margin-top: 8rpx; font-size: 24rpx; }
+.amount-card { margin-top: 22rpx; }
+.hint { margin: 20rpx 8rpx 36rpx; color: #8792a2; font-size: 22rpx; line-height: 1.6; }

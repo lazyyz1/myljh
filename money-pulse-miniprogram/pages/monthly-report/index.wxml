@@ -1,0 +1,35 @@
+<view class="report-page">
+  <view class="report-hero">
+    <view style="height: {{statusBarHeight}}px"></view>
+    <view class="report-nav"><view class="back-button" bindtap="back"><image src="/assets/icons/arrow-left.svg" mode="aspectFit" /></view><text>{{monthLabel}}</text><view class="nav-spacer"></view></view>
+    <view class="month-switch"><view data-delta="-1" bindtap="changeMonth">‹</view><text>{{monthLabel}}</text><view data-delta="1" bindtap="changeMonth">›</view></view>
+    <view class="report-caption">每一笔收支，都在塑造你的资金曲线</view>
+  </view>
+
+  <view class="report-content">
+    <view class="balance-card">
+      <view class="balance-head"><view><text>本月结余</text><view class="balance-value money {{summary.balanceValue >= 0 ? 'amount-up' : 'amount-down'}}">¥{{summary.balance}}</view></view><view><text>上月结余</text><view class="money">¥{{previousBalance}}</view></view></view>
+      <view class="flow-row"><view class="flow-label"><text>支出</text><text class="money">¥{{summary.expense}} · {{expenseRate}}%</text></view><view class="flow-track"><view class="expense-flow" style="width: {{expenseRate}}%"></view></view></view>
+      <view class="flow-row"><view class="flow-label"><text>收入</text><text class="money">¥{{summary.income}} · {{incomeRate}}%</text></view><view class="flow-track"><view class="income-flow" style="width: {{incomeRate}}%"></view></view></view>
+    </view>
+
+    <view class="report-card category-card">
+      <view class="section-title">支出类别</view>
+      <view wx:if="{{categories.length}}" class="category-layout">
+        <canvas type="2d" id="categoryDonut" class="donut"></canvas>
+        <view class="category-legend">
+          <view class="legend-row" wx:for="{{categories}}" wx:key="name"><view class="legend-dot" style="background: {{item.color}}"></view><text>{{item.name}}</text><text>{{item.share}}%</text><text class="money">¥{{item.amountText}}</text></view>
+        </view>
+      </view>
+      <view wx:else class="empty-state compact">本月暂无支出数据</view>
+    </view>
+
+    <view class="report-card rank-card">
+      <view class="section-head"><view class="section-title">支出排行</view><view class="section-link" bindtap="goLedger">查看流水 ></view></view>
+      <view wx:if="{{categories.length}}">
+        <view class="spend-row" wx:for="{{categories}}" wx:key="name"><view class="spend-icon tone-{{item.tone}}"><image src="{{item.icon}}" mode="aspectFit" /></view><view><text>{{item.name}}</text><text>本月占比 {{item.share}}%</text></view><text class="money">-¥{{item.amountText}}</text></view>
+      </view>
+      <view wx:else class="empty-state compact">记录支出后生成排行</view>
+    </view>
+  </view>
+</view>

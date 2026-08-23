@@ -1,0 +1,14 @@
+<view class="tab-shell safe-bottom">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab-item {{selected === index ? 'selected' : ''}} {{index === 2 ? 'primary' : ''}}"
+    data-path="{{item.pagePath}}"
+    data-index="{{index}}"
+    bindtap="switchTab"
+    aria-label="{{item.text}}"
+  >
+    <view class="tab-mark"><image class="tab-icon" src="{{item.icon}}" mode="aspectFit" /></view>
+    <text class="tab-text">{{item.text}}</text>
+  </view>
+</view>

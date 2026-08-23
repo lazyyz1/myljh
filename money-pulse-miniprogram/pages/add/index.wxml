@@ -1,0 +1,68 @@
+<view class="add-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="add-head motion-rise motion-1">
+    <view><view class="page-title">{{editId ? '编辑记录' : '记一笔'}}</view><view class="page-subtitle">{{editId ? '修改后账本与图表会重新计算' : '记录后总资金会立即更新'}}</view></view>
+    <view class="head-actions">
+      <view wx:if="{{editId}}" class="cancel-edit" bindtap="cancelEdit">取消</view>
+      <picker mode="date" value="{{date}}" bindchange="changeDate"><view class="date-chip">{{date}}</view></picker>
+    </view>
+  </view>
+
+  <view class="type-switch motion-rise motion-2">
+    <view class="{{type === 'expense' ? 'active expense' : ''}}" data-type="expense" bindtap="changeType">支出</view>
+    <view class="{{type === 'income' ? 'active income' : ''}}" data-type="income" bindtap="changeType">收入</view>
+    <view class="{{type === 'transfer' ? 'active transfer' : ''}}" data-type="transfer" bindtap="changeType">转账</view>
+  </view>
+
+  <view class="amount-panel motion-rise motion-3 {{amountError ? 'error' : ''}}">
+    <view class="amount-label">{{type === 'expense' ? '支出金额' : type === 'income' ? '收入金额' : '转账金额'}}</view>
+    <view class="amount-value money {{amountPulse ? 'pulse' : ''}}"><text>¥</text>{{amount}}</view>
+    <view class="smart-tip">智能推荐：{{category}}</view>
+  </view>
+
+  <scroll-view wx:if="{{templates.length}}" scroll-x class="template-scroll" enable-flex>
+    <view class="template-row">
+      <view class="template-card" wx:for="{{templates}}" wx:key="id" data-id="{{item.id}}" bindtap="useTemplate">
+        <text>{{item.label}}</text><text class="money">¥{{item.amountText}}</text><text>{{item.category}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{recentCategories.length}}" class="recent-categories"><text>最近使用</text><view wx:for="{{recentCategories}}" wx:key="*this" data-name="{{item}}" bindtap="selectCategory">{{item}}</view></view>
+
+  <scroll-view scroll-y class="category-scroll">
+    <view class="category-grid">
+      <view wx:for="{{categories}}" wx:key="name" class="category-item {{category === item.name ? 'active' : ''}}" data-name="{{item.name}}" bindtap="selectCategory">
+        <view class="category-mark tone-{{item.tone}}"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view><text>{{item.name}}</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="detail-panel motion-rise motion-5">
+    <picker range="{{accountOptions}}" range-key="name" value="{{accountIndex}}" bindchange="changeAccount">
+      <view class="detail-row"><text>{{type === 'transfer' ? '转出账户' : '账户'}}</text><text class="strong">{{accountOptions.length ? accountOptions[accountIndex].name : '添加账户'}} ></text></view>
+    </picker>
+    <picker wx:if="{{type === 'transfer'}}" range="{{accountOptions}}" range-key="name" value="{{toAccountIndex}}" bindchange="changeTargetAccount">
+      <view class="detail-row"><text>转入账户</text><text class="strong">{{accountOptions.length ? accountOptions[toAccountIndex].name : '添加账户'}} ></text></view>
+    </picker>
+    <view class="detail-row"><text>备注</text><input placeholder="商家或用途，可选" value="{{note}}" bindinput="inputNote" /></view>
+    <view class="detail-row" bindtap="toggleContinue"><text>连续记账</text><view class="mini-switch {{continueMode ? 'on' : ''}}"><view></view></view></view>
+  </view>
+
+  <view wx:if="{{lastSavedId}}" class="undo-bar"><text>上一笔已保存</text><text bindtap="undoLast">撤销</text></view>
+
+  <view class="keypad-wrap safe-bottom">
+    <view class="keypad">
+      <view wx:for="{{keypad}}" wx:key="*this" class="key" data-key="{{item}}" bindtap="pressKey">{{item}}</view>
+    </view>
+    <view class="save-button {{saving || saveSuccess ? 'saving' : ''}}" bindtap="save" aria-disabled="{{saving || saveSuccess}}">{{saving ? '保存中' : editId ? '保存修改' : '完成'}}</view>
+  </view>
+
+  <view wx:if="{{saveSuccess}}" class="save-success">
+    <view class="success-card">
+      <view class="success-icon"><image src="/assets/icons/shield-check.svg" mode="aspectFit" /></view>
+      <view class="success-title">记录已保存</view>
+      <view class="success-copy">账本、资金曲线和预算已同步更新</view>
+    </view>
+  </view>
+</view>

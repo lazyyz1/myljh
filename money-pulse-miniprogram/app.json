@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/ledger/index",
+    "pages/add/index",
+    "pages/insights/index",
+    "pages/growth/index",
+    "pages/accounts/index",
+    "pages/account-edit/index",
+    "pages/profile/index",
+    "pages/budget/index",
+    "pages/goals/index",
+    "pages/calculator/index",
+    "pages/import-bill/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F3F6FA",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#7A8495",
+    "selectedColor": "#16213A",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      { "pagePath": "pages/home/index", "text": "总览" },
+      { "pagePath": "pages/ledger/index", "text": "账本" },
+      { "pagePath": "pages/add/index", "text": "记一笔" },
+      { "pagePath": "pages/insights/index", "text": "洞察" },
+      { "pagePath": "pages/growth/index", "text": "成长" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

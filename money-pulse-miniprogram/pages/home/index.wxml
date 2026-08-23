@@ -1,0 +1,119 @@
+<view class="home-page">
+  <view class="hero">
+    <view style="height: {{statusBarHeight}}px"></view>
+    <view class="hero-nav motion-rise motion-1">
+      <view>
+        <view class="brand">小金宝</view>
+        <view class="brand-note">个人记账与财务管理</view>
+      </view>
+      <view class="avatar" bindtap="goProfile" aria-label="个人中心">
+        <image class="avatar-image" src="/assets/branding/xiaojinbao-avatar.png" mode="aspectFill" />
+      </view>
+    </view>
+
+    <view class="asset-row motion-rise motion-2" bindtap="goAccounts">
+      <view>
+        <view class="hero-label">总资金</view>
+        <view class="net-worth money">{{privacyMode ? '••••••' : '¥ ' + netWorthText}}</view>
+      </view>
+      <view class="asset-actions">
+        <view class="import-funds" catchtap="importFunds">导入当前资金</view>
+        <view class="privacy" catchtap="togglePrivacy">{{privacyMode ? '显示' : '隐藏'}}</view>
+      </view>
+    </view>
+    <view class="today-change motion-rise motion-3 {{summary.todayChange >= 0 ? 'positive' : 'negative'}}">
+      今日 {{privacyMode ? '••••' : summary.todayChangeText}}
+      <text class="change-note">现金流变化</text>
+    </view>
+
+    <view class="chart-heading motion-rise motion-3">
+      <text>{{chartMode === 'minute' ? '实时资金曲线' : chartMode === 'day' ? '每日资金K线' : '每月资金K线'}}</text>
+      <text class="money {{chartChange >= 0 ? 'positive' : 'negative'}}">{{chartChange >= 0 ? '+' : ''}}{{chartChangeText}}</text>
+    </view>
+    <view class="chart-wrap motion-rise motion-4">
+      <canvas type="2d" id="pulseChart" class="pulse-chart {{chartSwitching ? 'switching' : ''}}" bindtouchstart="touchChart" bindtouchmove="touchChart" bindtouchend="endChartTouch"></canvas>
+      <view wx:if="{{chartTooltip.visible}}" class="chart-tooltip">
+        <text>{{chartTooltip.label}}</text>
+        <text class="money">{{chartTooltip.value}}</text>
+        <text>{{chartTooltip.detail}}</text>
+      </view>
+    </view>
+    <view class="period-row motion-rise motion-4">
+      <view
+        wx:for="{{periods}}"
+        wx:key="value"
+        class="period-item {{chartMode === item.value ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="changePeriod"
+      >{{item.label}}</view>
+    </view>
+
+    <view class="hero-stats motion-rise motion-5">
+      <view class="hero-stat">
+        <text>今日花费</text>
+        <text class="strong money">{{privacyMode ? '••••' : '¥' + summary.todayExpenseText}}</text>
+      </view>
+      <view class="hero-stat">
+        <text>本月结余</text>
+        <text class="strong money">{{privacyMode ? '••••' : '¥' + summary.balanceText}}</text>
+      </view>
+      <view class="hero-stat">
+        <text>月底预测</text>
+        <text class="strong money">{{privacyMode ? '••••' : '¥' + summary.forecastText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-shell">
+    <view class="ai-card motion-rise motion-1" bindtap="goInsights">
+      <view class="ai-kicker">智能今日提示</view>
+      <view class="ai-title">{{budgetPercent >= 85 ? '本月预算接近上限' : '当前现金流保持稳定'}}</view>
+      <view class="ai-copy">
+        {{budgetPercent >= 85 ? '建议检查高频消费，优先保留必要支出。' : '按当前节奏，月底预计结余 ¥' + summary.forecastText + '。'}}
+      </view>
+      <view class="ai-link">查看完整分析 ></view>
+    </view>
+
+    <view class="metric-grid">
+      <view class="metric-card motion-rise motion-2" bindtap="goBudget">
+        <view class="metric-top"><text>月度预算</text><text class="strong">{{budgetPercent}}%</text></view>
+        <view class="progress-track"><view class="progress-fill budget-fill" style="width: {{budgetPercent}}%"></view></view>
+        <view class="metric-note money">已支出 ¥{{summary.expenseText}}</view>
+      </view>
+      <view class="metric-card motion-rise motion-3" bindtap="goGoals">
+        <view class="metric-top"><text>储蓄目标</text><text class="strong">{{goalRate}}%</text></view>
+        <view class="progress-track"><view class="progress-fill goal-fill" style="width: {{goalRate}}%"></view></view>
+        <view class="metric-note">{{goal ? goal.name : '创建第一个目标'}}</view>
+      </view>
+    </view>
+
+    <view class="card recent-card motion-rise motion-4">
+      <view class="section-head">
+        <view class="section-title">最近流水</view>
+        <view class="section-link" bindtap="goLedger">全部 ></view>
+      </view>
+      <view wx:if="{{recent.length}}">
+        <view class="transaction-row" wx:for="{{recent}}" wx:key="id">
+          <view class="category-mark tone-{{item.tone}}"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view>
+          <view class="transaction-main">
+            <view class="transaction-title">{{item.category}}</view>
+            <view class="transaction-note">{{item.note || item.accountName}} · {{item.time}}</view>
+          </view>
+          <view class="transaction-amount money {{item.amountClass}}">{{privacyMode ? '••••' : item.amountText}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty-state compact">
+        <view class="empty-mark">+</view>
+        <view>记录第一笔，让资金曲线开始跳动</view>
+      </view>
+    </view>
+
+    <view class="health-card card motion-rise motion-5" bindtap="goInsights">
+      <view>
+        <view class="section-title">财务健康分</view>
+        <view class="health-copy">根据收支、预算和储蓄进度综合计算</view>
+      </view>
+      <view class="health-score money">{{summary.healthScore}}</view>
+    </view>
+  </view>
+</view>

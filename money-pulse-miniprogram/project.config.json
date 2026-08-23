@@ -1,0 +1,28 @@
+{
+  "description": "小金宝 - 个人记账、财务管理与成长小程序",
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "design-system" },
+      { "type": "folder", "value": "scripts" },
+      { "type": "folder", "value": "artifacts" },
+      { "type": "file", "value": "README.md" }
+    ],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "minifyWXML": true
+  },
+  "compileType": "miniprogram",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "libVersion": "3.5.8",
+  "appid": "wxb71a8f3730e46508",
+  "projectname": "xiaojinbao-miniprogram",
+  "condition": {}
+}

@@ -1,0 +1,20 @@
+<view class="page-shell goals-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head"><view class="icon-button" bindtap="back">‹</view><view class="page-title">储蓄目标</view><view class="icon-button" bindtap="toggleForm">＋</view></view>
+  <view wx:if="{{showForm}}" class="card goal-form">
+    <view class="field-row"><text class="field-label">目标名称</text><input class="field-input" value="{{name}}" placeholder="例如 旅行基金" data-field="name" bindinput="inputField" /></view>
+    <view class="field-row"><text class="field-label">目标金额</text><input class="field-input" type="digit" value="{{target}}" placeholder="0" data-field="target" bindinput="inputField" /></view>
+    <view class="field-row"><text class="field-label">已有金额</text><input class="field-input" type="digit" value="{{current}}" placeholder="0" data-field="current" bindinput="inputField" /></view>
+    <picker mode="date" value="{{deadline}}" bindchange="changeDate"><view class="field-row"><text class="field-label">目标日期</text><text class="field-value">{{deadline}} ></text></view></picker>
+    <view class="primary-button form-save" bindtap="save">创建目标</view>
+  </view>
+  <view wx:if="{{goals.length}}">
+    <view class="goal-card" wx:for="{{goals}}" wx:key="id">
+      <view class="goal-head"><view><text class="strong">{{item.name}}</text><text>{{item.deadline}}</text></view><view class="money">{{item.rate}}%</view></view>
+      <view class="goal-value money">¥{{item.currentText}} <text>/ ¥{{item.targetText}}</text></view>
+      <view class="progress-track"><view class="progress-fill" style="width: {{item.rate}}%"></view></view>
+      <view class="deposit" data-id="{{item.id}}" bindtap="deposit">存入一笔</view>
+    </view>
+  </view>
+  <view wx:else class="card empty-state" bindtap="toggleForm"><view class="empty-mark">+</view><view>创建目标，让每次储蓄都有方向</view></view>
+</view>

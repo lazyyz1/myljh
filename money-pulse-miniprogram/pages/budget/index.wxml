@@ -1,0 +1,12 @@
+<view class="page-shell budget-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head"><view class="icon-button" bindtap="back">‹</view><view class="page-title">月度预算</view><view class="head-spacer"></view></view>
+  <view class="budget-overview">
+    <text>本月预算使用</text><text class="strong money">{{percent}}%</text>
+    <view class="budget-track"><view style="width: {{percent}}%"></view></view>
+    <view class="budget-stats"><view><text>已支出</text><text class="strong money">¥{{expense}}</text></view><view><text>剩余</text><text class="strong money">¥{{remaining}}</text></view><view><text>今日花费</text><text class="strong money">¥{{todayExpense}}</text></view></view>
+  </view>
+  <view class="card amount-card"><view class="field-row"><text class="field-label">预算金额</text><input class="field-input" type="digit" value="{{amount}}" placeholder="0.0" bindinput="inputAmount" /></view></view>
+  <view class="hint">预算只用于消费控制，不会改变账户余额。每日可花金额会根据本月剩余天数自动计算。</view>
+  <view class="primary-button" bindtap="save">保存预算</view>
+</view>

@@ -1,0 +1,14 @@
+<view class="page-shell calculator-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head"><view class="icon-button" bindtap="back">‹</view><view class="page-title">{{config.title}}</view><view class="head-spacer"></view></view>
+  <view class="calc-intro"><text>{{config.subtitle}}</text><text class="strong">计算结果仅作个人规划参考</text></view>
+  <view class="card calc-form">
+    <view class="field-row" wx:for="{{config.fields}}" wx:key="key"><text class="field-label">{{item.label}}</text><input class="field-input" type="digit" value="{{values[item.key]}}" data-key="{{item.key}}" bindinput="inputField" /></view>
+  </view>
+  <view class="primary-button calculate" bindtap="calculate">重新计算</view>
+  <view class="result-card">
+    <view class="result-title">计算结果</view>
+    <view class="result-row" wx:for="{{results}}" wx:key="label"><text>{{item.label}}</text><text class="strong money">{{item.value}}</text></view>
+  </view>
+  <view class="notice">房贷、复利和还款结果为数学估算，不构成贷款或投资建议，实际费用以对应机构规则为准。</view>
+</view>

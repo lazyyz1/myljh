@@ -1,0 +1,116 @@
+<view class="page-shell ledger-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head motion-rise motion-1">
+    <view>
+      <view class="page-title">账本</view>
+      <view class="page-subtitle">每一笔变化都有迹可循</view>
+    </view>
+    <view class="head-tools">
+      <view class="import-shortcut" bindtap="goImport" aria-label="导入微信账单"><image src="/assets/icons/receipt-text.svg" mode="aspectFit" /></view>
+      <view class="search-wrap"><image src="/assets/icons/search.svg" mode="aspectFit" /><input placeholder="搜索流水" value="{{search}}" bindinput="inputSearch" /></view>
+    </view>
+  </view>
+
+  <view class="month-card motion-rise motion-2">
+    <view class="month-nav"><view data-delta="-1" bindtap="changeMonth">‹</view><text class="strong">{{monthLabel}}</text><view data-delta="1" bindtap="changeMonth">›</view></view>
+    <view class="balance-overview">
+      <view><text>本月结余</text><text class="balance-number money {{summary.balanceValue >= 0 ? 'amount-up' : 'amount-down'}}">¥{{summary.balance}}</text></view>
+      <view><text>上月结余</text><text class="money">¥{{previousBalance}}</text></view>
+    </view>
+    <view class="flow-summary">
+      <view class="flow-row"><view><text>支出</text><text class="money">¥{{summary.expense}} · {{expenseRate}}%</text></view><view class="flow-track"><view class="expense-flow" style="width: {{expenseRate}}%"></view></view></view>
+      <view class="flow-row"><view><text>收入</text><text class="money">¥{{summary.income}} · {{incomeRate}}%</text></view><view class="flow-track"><view class="income-flow" style="width: {{incomeRate}}%"></view></view></view>
+    </view>
+  </view>
+
+  <view class="visual-card category-visual motion-rise motion-3">
+    <view class="section-head"><view class="section-title">支出构成</view><view class="section-link">{{monthLabel}}</view></view>
+    <view class="category-layout">
+      <canvas type="2d" id="ledgerDonut" class="ledger-donut"></canvas>
+      <view wx:if="{{categories.length}}" class="category-legend">
+        <view class="legend-row" wx:for="{{categories}}" wx:key="name" data-name="{{item.name}}" bindtap="filterCategory"><view class="legend-dot" style="background: {{item.color}}"></view><text>{{item.name}}</text><text>{{item.share}}%</text><text class="money">¥{{item.amountText}}</text></view>
+      </view>
+      <view wx:else class="visual-empty">暂无分类数据</view>
+    </view>
+  </view>
+
+  <view class="visual-card ranking-visual motion-rise motion-4">
+    <view class="section-head"><view class="section-title">支出排行</view><view class="section-link">按金额排序</view></view>
+    <view wx:if="{{categories.length}}">
+      <view class="visual-rank-row" wx:for="{{rankingCategories}}" wx:key="name" data-name="{{item.name}}" bindtap="filterCategory"><view class="rank-number">{{item.rank}}</view><view class="category-mark tone-{{item.tone}}"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view><view class="rank-main"><view><text>{{item.name}}</text><text>{{item.share}}%</text></view><view class="rank-track"><view style="width: {{item.share}}%; background: {{item.color}}"></view></view></view><text class="money">-¥{{item.amountText}}</text></view>
+      <view wx:if="{{hasMoreCategories}}" class="ranking-toggle" bindtap="toggleRanking">{{rankingExpanded ? '收起排行' : '查看全部分类'}}</view>
+    </view>
+    <view wx:else class="visual-empty rank-empty">记录支出后生成排行</view>
+  </view>
+
+  <view class="detail-heading motion-rise motion-4"><view><view class="section-title">流水记录</view><view class="page-subtitle">明细与日历</view></view><view class="detail-count">{{groups.length}} 天</view></view>
+
+  <view class="view-switch motion-rise motion-5">
+    <view class="{{viewMode === 'list' ? 'active' : ''}}" data-mode="list" bindtap="setView">明细</view>
+    <view class="{{viewMode === 'calendar' ? 'active' : ''}}" data-mode="calendar" bindtap="setView">日历</view>
+  </view>
+
+  <view class="filter-row">
+    <view class="pill {{filterType === 'all' ? 'active' : ''}}" data-type="all" bindtap="setFilter">全部</view>
+    <view class="pill {{filterType === 'expense' ? 'active' : ''}}" data-type="expense" bindtap="setFilter">支出</view>
+    <view class="pill {{filterType === 'income' ? 'active' : ''}}" data-type="income" bindtap="setFilter">收入</view>
+    <view class="pill {{filterType === 'transfer' ? 'active' : ''}}" data-type="transfer" bindtap="setFilter">转账</view>
+    <view wx:if="{{categoryFilter}}" class="category-filter" bindtap="clearCategory">{{categoryFilter}} ×</view>
+    <view wx:if="{{filterType !== 'all' || categoryFilter || search}}" class="clear-filter" bindtap="clearFilters">清除</view>
+  </view>
+
+  <view wx:if="{{viewMode === 'list'}}" class="list-view {{viewSwitching ? 'switching' : ''}}">
+    <view wx:if="{{groups.length}}">
+      <view class="day-group" wx:for="{{visibleGroups}}" wx:key="key" wx:for-item="group">
+        <view class="day-head">
+          <text class="strong">{{group.label}}</text>
+          <text>收 {{group.income}} · 支 {{group.expense}}</text>
+        </view>
+        <view class="day-card">
+          <view class="transaction-row" wx:for="{{group.entries}}" wx:key="id" wx:for-item="entry" data-id="{{entry.id}}" bindtap="showTransaction">
+            <view class="category-mark tone-{{entry.tone}}"><image class="vector-icon" src="{{entry.icon}}" mode="aspectFit" /></view>
+            <view class="transaction-main"><view>{{entry.category}}</view><text>{{entry.note || entry.accountName}} · {{entry.time}}</text></view>
+            <view class="money transaction-amount {{entry.amountClass}}">{{entry.amountText}}</view>
+          </view>
+        </view>
+      </view>
+      <view wx:if="{{hasMoreGroups}}" class="load-more" bindtap="loadMore">加载更多</view>
+    </view>
+    <view wx:else class="card empty-state"><view class="empty-mark">≡</view><view>这个月还没有符合条件的流水</view></view>
+  </view>
+
+  <view wx:else class="calendar-view {{viewSwitching ? 'switching' : ''}}">
+    <view class="calendar-card">
+      <view class="weekday"><text>一</text><text>二</text><text>三</text><text>四</text><text>五</text><text>六</text><text>日</text></view>
+      <view class="calendar-grid">
+        <view
+          wx:for="{{calendar}}"
+          wx:key="key"
+          class="calendar-cell {{item.blank ? 'blank' : ''}} {{selectedDate === item.key ? 'selected' : ''}} {{item.anomaly ? 'anomaly' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectDate"
+        >
+          <text class="day-number">{{item.day}}</text>
+          <text class="day-income">{{item.incomeText ? '+' + item.incomeText : ''}}</text>
+          <text class="day-expense">{{item.expenseText ? '-' + item.expenseText : ''}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="selected-card">
+      <view class="section-title">{{selectedDate}}</view>
+      <view wx:if="{{selectedTransactions.length}}">
+        <view class="transaction-row" wx:for="{{selectedTransactions}}" wx:key="id" data-id="{{item.id}}" bindtap="showTransaction">
+          <view class="category-mark tone-{{item.tone}}"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view>
+          <view class="transaction-main"><view>{{item.category}}</view><text>{{item.note || item.accountName}} · {{item.time}}</text></view>
+          <view class="money transaction-amount {{item.amountClass}}">{{item.amountText}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty-state compact">当日暂无记录</view>
+    </view>
+  </view>
+
+  <view wx:if="{{deletedTransaction}}" class="ledger-undo">
+    <view><text>已删除</text><text>{{deletedTransaction.category}}</text></view>
+    <view bindtap="undoDelete">撤销</view>
+  </view>
+</view>

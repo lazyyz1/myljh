@@ -1,0 +1,18 @@
+<view class="page-shell">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head">
+    <view class="icon-button" bindtap="back">‹</view>
+    <view class="page-title">{{id ? '编辑账户' : importMode ? '导入当前资金' : '添加账户'}}</view>
+    <view class="head-spacer"></view>
+  </view>
+  <view class="card form-card">
+    <view class="field-row"><text class="field-label">账户名称</text><input class="field-input" value="{{name}}" placeholder="例如 工资银行卡" data-field="name" bindinput="inputField" /></view>
+    <picker range="{{typeOptions}}" range-key="label" value="{{typeIndex}}" bindchange="changeType">
+      <view class="field-row"><text class="field-label">账户类型</text><text class="field-value">{{typeOptions[typeIndex].label}} ></text></view>
+    </picker>
+    <view class="field-row"><text class="field-label">当前余额</text><input class="field-input" type="digit" value="{{balance}}" placeholder="0.0" data-field="balance" bindinput="inputField" /></view>
+  </view>
+  <view class="hint">信用与负债账户会自动按负数计入净资产。</view>
+  <view class="primary-button save" bindtap="save">{{importMode ? '导入资金' : '保存账户'}}</view>
+  <view wx:if="{{id}}" class="delete-button" bindtap="remove">删除账户</view>
+</view>

@@ -1,0 +1,46 @@
+.report-page { min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); background-color: #f7f9fd; background-image: linear-gradient(145deg, #fbfdff 0%, #f7f9fd 58%, #f4f2fa 100%); }
+.report-hero { position: relative; overflow: hidden; min-height: 380rpx; padding: 0 28rpx; color: #171a29; background-color: #eaf4ff; background-image: linear-gradient(126deg, rgba(255,255,255,0.94), rgba(212,241,255,0.88) 38%, rgba(224,211,255,0.86) 74%, rgba(151,167,255,0.72)), linear-gradient(rgba(64,78,132,0.045) 1rpx, transparent 1rpx), linear-gradient(90deg, rgba(64,78,132,0.045) 1rpx, transparent 1rpx); background-size: auto, 56rpx 56rpx, 56rpx 56rpx; }
+.report-hero::after { content: ""; position: absolute; left: -45%; top: 0; width: 44%; height: 100%; pointer-events: none; transform: skewX(-15deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent); animation: reportSweep 900ms 240ms ease-out both; }
+.report-hero > view { position: relative; z-index: 1; }
+.report-nav { height: 100rpx; display: flex; align-items: center; justify-content: space-between; font-size: 29rpx; font-weight: 650; }
+.back-button, .nav-spacer { width: 72rpx; height: 72rpx; display: flex; align-items: center; justify-content: center; }
+.back-button image { width: 36rpx; height: 36rpx; }
+.month-switch { margin-top: 35rpx; display: grid; grid-template-columns: 80rpx 1fr 80rpx; align-items: center; text-align: center; }
+.month-switch view { min-height: 80rpx; display: flex; align-items: center; justify-content: center; font-size: 42rpx; color: #68748c; }
+.month-switch text { font-size: 42rpx; font-weight: 700; }
+.report-caption { margin-top: 20rpx; color: #68748c; font-size: 22rpx; text-align: center; }
+.report-content { margin-top: -64rpx; padding: 0 28rpx 50rpx; }
+.balance-card, .report-card { padding: 30rpx; border: 1rpx solid rgba(255,255,255,0.96); border-radius: 16rpx; background: rgba(255,255,255,0.95); box-shadow: 0 16rpx 42rpx rgba(63,70,128,0.1), inset 0 1rpx 0 rgba(255,255,255,0.95); }
+.balance-card { position: relative; overflow: hidden; background: linear-gradient(125deg, rgba(255,255,255,0.86), rgba(222,244,255,0.76) 38%, rgba(235,220,255,0.76) 75%, rgba(255,239,199,0.58)); }
+.balance-head { display: flex; align-items: flex-end; justify-content: space-between; }
+.balance-head text { display: block; color: #8490a0; font-size: 22rpx; }
+.balance-head > view:last-child { text-align: right; color: #667085; }
+.balance-value { margin-top: 9rpx; font-size: 50rpx; font-weight: 700; }
+.flow-row { margin-top: 28rpx; }
+.flow-label { display: flex; justify-content: space-between; margin-bottom: 11rpx; }
+.flow-label text:last-child { color: #7f8998; font-size: 22rpx; }
+.flow-track { height: 20rpx; overflow: hidden; border-radius: 10rpx; background: #edf0f4; }
+.flow-track view { height: 100%; border-radius: inherit; }
+.expense-flow { background: #38a782; }
+.income-flow { background: #d95652; }
+.report-card { margin-top: 20rpx; }
+.category-layout { display: grid; grid-template-columns: 230rpx 1fr; gap: 20rpx; align-items: center; margin-top: 20rpx; }
+.donut { width: 230rpx; height: 230rpx; }
+.category-legend { min-width: 0; }
+.legend-row { min-height: 48rpx; display: grid; grid-template-columns: 16rpx 1fr 56rpx 130rpx; gap: 9rpx; align-items: center; font-size: 20rpx; }
+.legend-dot { width: 12rpx; height: 12rpx; border-radius: 3rpx; }
+.legend-row text:nth-child(3) { color: #8a94a3; text-align: right; }
+.legend-row text:last-child { text-align: right; }
+.rank-card { padding-bottom: 10rpx; }
+.spend-row { min-height: 106rpx; display: flex; align-items: center; border-bottom: 1rpx solid #edf0f4; }
+.spend-row:last-child { border-bottom: 0; }
+.spend-icon { width: 64rpx; height: 64rpx; display: flex; align-items: center; justify-content: center; border-radius: 11rpx; }
+.spend-icon image { width: 34rpx; height: 34rpx; opacity: 0.8; }
+.spend-row > view:nth-child(2) { flex: 1; padding: 0 18rpx; }
+.spend-row > view:nth-child(2) text:first-child { display: block; font-size: 26rpx; font-weight: 650; }
+.spend-row > view:nth-child(2) text:last-child { display: block; margin-top: 7rpx; color: #8a94a3; font-size: 20rpx; }
+.spend-row > text:last-child { font-size: 26rpx; font-weight: 650; }
+.compact { padding: 36rpx 0; }
+
+@keyframes reportSweep { from { left: -45%; opacity: 0; } 42% { opacity: 1; } to { left: 120%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .report-hero::after { animation: none; } }

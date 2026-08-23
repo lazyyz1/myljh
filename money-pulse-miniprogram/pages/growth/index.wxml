@@ -1,0 +1,42 @@
+<view class="page-shell growth-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head">
+    <view><view class="page-title">我的成长</view><view class="page-subtitle">每天完成一件真正有用的小事</view></view>
+    <view class="growth-score"><text class="strong money">{{progress}}%</text><text>本月进度</text></view>
+  </view>
+
+  <view class="journey-card">
+    <view class="journey-top"><view><text>财务行动进度</text><text class="strong">{{progress >= 70 ? '保持得不错' : '继续完成今天的任务'}}</text></view><view class="money">{{progress}}%</view></view>
+    <view class="journey-track"><view style="width: {{progress}}%"></view></view>
+  </view>
+
+  <view class="section-head block-head"><view class="section-title">我的目标</view><view class="section-link" bindtap="goGoals">全部 ></view></view>
+  <block wx:if="{{goals.length}}">
+    <view class="goal-card" wx:for="{{goals}}" wx:key="id">
+      <view class="goal-top"><view><text class="strong">{{item.name}}</text><text>还差 ¥{{item.remainingText}}</text></view><view class="goal-rate money">{{item.rate}}%</view></view>
+      <view class="goal-money money">¥{{item.currentText}} <text>/ ¥{{item.targetText}}</text></view>
+      <view class="progress-track"><view class="progress-fill goal-fill" style="width: {{item.rate}}%"></view></view>
+      <view class="goal-actions"><text>目标日期 {{item.deadline}}</text><view data-id="{{item.id}}" bindtap="deposit">存入一笔</view></view>
+    </view>
+  </block>
+  <view wx:else class="card empty-state" bindtap="goGoals"><view class="empty-mark">+</view><view>创建第一个储蓄目标</view></view>
+
+  <view class="card task-card">
+    <view class="section-head"><view class="section-title">今日行动</view><view class="section-link">最多三件</view></view>
+    <view class="task-row {{item.done ? 'done' : ''}}" wx:for="{{tasks}}" wx:key="id" data-id="{{item.id}}" bindtap="toggleTask">
+      <view class="check">{{item.done ? '✓' : ''}}</view><text>{{item.title}}</text>
+    </view>
+  </view>
+
+  <view class="section-head block-head"><view class="section-title">财商学习</view><view class="section-link">短而有用</view></view>
+  <view class="lesson-list">
+    <view class="lesson-row" wx:for="{{lessons}}" wx:key="id" data-id="{{item.id}}" bindtap="openLesson">
+      <view class="lesson-main"><view><text class="strong">{{item.title}}</text><text>{{item.tag}}</text></view><view>{{item.copy}}</view></view><text class="arrow">></text>
+    </view>
+  </view>
+
+  <view class="section-head block-head"><view class="section-title">实用工具</view><view class="section-link">算完可行动</view></view>
+  <view class="tool-grid">
+    <view class="tool-item" wx:for="{{tools}}" wx:key="type" data-type="{{item.type}}" bindtap="openTool"><view class="tone-{{item.tone}}"><image class="vector-icon" src="{{item.icon}}" mode="aspectFit" /></view><text>{{item.name}}</text></view>
+  </view>
+</view>

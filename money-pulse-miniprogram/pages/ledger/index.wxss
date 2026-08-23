@@ -1,0 +1,100 @@
+.ledger-page { background-color: #f7f9fd; background-image: linear-gradient(145deg, #fbfdff 0%, #f7f9fd 58%, #f4f2fa 100%); }
+.page-head { height: 126rpx; }
+.head-tools { display: flex; align-items: center; gap: 10rpx; }
+.import-shortcut { width: 70rpx; height: 70rpx; display: flex; align-items: center; justify-content: center; border: 1rpx solid rgba(255,255,255,0.88); border-radius: 12rpx; background: rgba(255,255,255,0.74); box-shadow: 0 10rpx 30rpx rgba(61,70,126,0.09); }
+.import-shortcut image { width: 32rpx; height: 32rpx; opacity: 0.6; }
+.import-shortcut:active { transform: scale(0.94); }
+.search-wrap { width: 226rpx; height: 70rpx; padding: 0 16rpx; display: flex; align-items: center; gap: 10rpx; border: 1rpx solid rgba(255,255,255,0.88); border-radius: 12rpx; background: rgba(255,255,255,0.72); color: #8994a4; box-shadow: 0 10rpx 30rpx rgba(61,70,126,0.1); }
+.search-wrap image { width: 28rpx; height: 28rpx; opacity: 0.5; }
+.search-wrap input { width: 154rpx; font-size: 23rpx; }
+.month-card { position: relative; overflow: hidden; padding: 28rpx; color: #283044; border: 1rpx solid rgba(255,255,255,0.96); border-radius: 16rpx; background: linear-gradient(128deg, #fbfdff 0%, #edf6ff 48%, #f0eefb 100%); box-shadow: 0 14rpx 38rpx rgba(72,82,120,0.09); }
+.month-card::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 15%, rgba(95,229,238,0.1) 43%, rgba(255,255,255,0.13) 50%, transparent 68%); transform: translateX(-110%); animation: ledgerGlint 920ms 420ms ease-out both; }
+.month-card > view { position: relative; z-index: 1; }
+.month-nav { display: flex; align-items: center; justify-content: space-between; }
+.month-nav view { width: 58rpx; height: 58rpx; display: flex; align-items: center; justify-content: center; color: #68748c; font-size: 40rpx; }
+.month-nav .strong { font-size: 30rpx; }
+.balance-overview { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 20rpx; padding-top: 22rpx; border-top: 1rpx solid rgba(68,79,129,0.11); }
+.balance-overview text { display: block; color: #68748c; font-size: 21rpx; }
+.balance-overview > view:last-child { text-align: right; }
+.balance-number { margin-top: 7rpx; color: #2e3448; font-size: 42rpx !important; font-weight: 700; }
+.balance-overview > view:last-child .money { margin-top: 8rpx; color: #41495e; font-size: 24rpx; }
+.flow-summary { margin-top: 20rpx; }
+.flow-row { margin-top: 17rpx; }
+.flow-row > view:first-child { display: flex; align-items: center; justify-content: space-between; }
+.flow-row text { color: #394156; font-size: 22rpx; }
+.flow-row text:last-child { color: #68748c; font-size: 19rpx; }
+.flow-track { height: 14rpx; margin-top: 9rpx; overflow: hidden; border-radius: 7rpx; background: rgba(83,94,143,0.12); }
+.flow-track view { height: 100%; border-radius: inherit; }
+.flow-track view, .rank-track view { transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.expense-flow { background: linear-gradient(90deg, #39b995, #55cdbd); }
+.income-flow { background: linear-gradient(90deg, #e65d78, #c668ba); }
+.visual-card { margin-top: 20rpx; padding: 26rpx; border: 1rpx solid rgba(255,255,255,0.98); border-radius: 16rpx; background: rgba(255,255,255,0.96); box-shadow: 0 12rpx 32rpx rgba(72,82,120,0.07); }
+.category-layout { display: grid; grid-template-columns: 210rpx 1fr; gap: 20rpx; align-items: center; min-height: 230rpx; }
+.ledger-donut { width: 210rpx; height: 210rpx; }
+.category-legend { min-width: 0; }
+.legend-row { min-height: 45rpx; display: grid; grid-template-columns: 14rpx 1fr 52rpx 116rpx; gap: 8rpx; align-items: center; font-size: 19rpx; }
+.legend-dot { width: 11rpx; height: 11rpx; border-radius: 3rpx; }
+.legend-row text:nth-child(3) { color: #8490a1; text-align: right; }
+.legend-row text:last-child { text-align: right; }
+.visual-empty { color: #8b96a7; text-align: center; font-size: 22rpx; }
+.visual-rank-row { min-height: 92rpx; display: flex; align-items: center; border-bottom: 1rpx solid rgba(76,85,132,0.09); }
+.visual-rank-row:last-child { border-bottom: 0; }
+.rank-number { width: 34rpx; color: #929cad; font-size: 19rpx; }
+.visual-rank-row .category-mark { width: 54rpx; height: 54rpx; }
+.rank-main { flex: 1; min-width: 0; padding: 0 16rpx; }
+.rank-main > view:first-child { display: flex; justify-content: space-between; color: #2e3548; font-size: 22rpx; }
+.rank-main > view:first-child text:last-child { color: #8791a2; }
+.rank-track { height: 7rpx; margin-top: 9rpx; overflow: hidden; border-radius: 4rpx; background: #e8ecf3; }
+.rank-track view { height: 100%; border-radius: inherit; }
+.visual-rank-row > text:last-child { width: 138rpx; text-align: right; font-size: 22rpx; font-weight: 650; }
+.rank-empty { padding: 28rpx 0; }
+.ranking-toggle { min-height: 66rpx; display: flex; align-items: center; justify-content: center; color: #71809e; font-size: 21rpx; border-top: 1rpx solid rgba(76,85,132,0.08); }
+.detail-heading { margin-top: 34rpx; display: flex; align-items: flex-end; justify-content: space-between; }
+.detail-count { color: #7c8799; font-size: 21rpx; }
+.view-switch { display: grid; grid-template-columns: 1fr 1fr; height: 76rpx; margin-top: 16rpx; padding: 6rpx; border: 1rpx solid rgba(255,255,255,0.88); border-radius: 12rpx; background: rgba(255,255,255,0.68); box-shadow: 0 12rpx 34rpx rgba(62,70,126,0.1); }
+.view-switch view { display: flex; align-items: center; justify-content: center; border-radius: 8rpx; color: #7d8796; }
+.view-switch view { transition: color 180ms ease, background-color 180ms ease, transform 120ms ease, box-shadow 180ms ease; }
+.view-switch view:active { transform: scale(0.96); }
+.view-switch .active { color: #fff; background: linear-gradient(135deg, #708be8, #9b8de3); box-shadow: 0 7rpx 20rpx rgba(91,105,177,0.15); }
+.filter-row { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 20rpx 0; }
+.category-filter { min-height: 76rpx; padding: 0 18rpx; display: flex; align-items: center; border-radius: 8rpx; color: #65728c; background: #eef2f8; font-size: 21rpx; }
+.clear-filter { min-height: 76rpx; padding: 0 16rpx; display: flex; align-items: center; color: #7b879c; font-size: 21rpx; }
+.legend-row, .visual-rank-row { transition: opacity 120ms ease; }
+.legend-row:active, .visual-rank-row:active { opacity: 0.62; }
+.day-group { margin-bottom: 22rpx; }
+.day-head { height: 64rpx; display: flex; align-items: center; justify-content: space-between; }
+.day-head .strong { font-size: 27rpx; }
+.day-head text { color: #8b95a4; font-size: 21rpx; }
+.day-card, .selected-card { padding: 0 24rpx; overflow: hidden; border: 1rpx solid rgba(255,255,255,0.98); border-radius: 16rpx; background: rgba(255,255,255,0.96); box-shadow: 0 12rpx 34rpx rgba(64,72,128,0.08); }
+.transaction-row { min-height: 110rpx; display: flex; align-items: center; border-bottom: 1rpx solid #edf0f4; }
+.transaction-row { transition: transform 140ms ease, background-color 160ms ease; }
+.transaction-row:active { transform: translateX(5rpx); background: rgba(241,245,251,0.8); }
+.transaction-row:last-child { border-bottom: 0; }
+.category-mark { width: 62rpx; height: 62rpx; display: flex; align-items: center; justify-content: center; border-radius: 10rpx; background: #e9f0f6; color: #31506f; }
+.category-mark .vector-icon { width: 32rpx; height: 32rpx; opacity: 0.78; }
+.transaction-main { flex: 1; min-width: 0; padding: 0 18rpx; font-weight: 600; }
+.transaction-main text { display: block; margin-top: 6rpx; color: #8a94a3; font-size: 21rpx; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.transaction-amount { font-size: 27rpx; font-weight: 650; }
+.calendar-card { padding: 22rpx 14rpx 26rpx; border: 1rpx solid rgba(255,255,255,0.98); border-radius: 16rpx; background: rgba(255,255,255,0.96); box-shadow: 0 12rpx 34rpx rgba(64,72,128,0.08); }
+.weekday, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.weekday text { height: 50rpx; text-align: center; color: #919aa8; font-size: 21rpx; }
+.calendar-cell { position: relative; height: 104rpx; padding: 9rpx 4rpx; display: flex; flex-direction: column; align-items: center; border: 1rpx solid transparent; border-radius: 10rpx; }
+.calendar-cell.selected { border-color: #7658bb; background: linear-gradient(145deg, rgba(220,246,255,0.86), rgba(235,218,255,0.86)); box-shadow: 0 7rpx 20rpx rgba(99,75,160,0.14); }
+.calendar-cell.anomaly::after { content: ''; position: absolute; top: 8rpx; right: 8rpx; width: 8rpx; height: 8rpx; border-radius: 50%; background: #ef5350; }
+.calendar-cell.blank { visibility: hidden; }
+.day-number { font-size: 24rpx; }
+.day-income { min-height: 24rpx; color: #d65552; font-size: 17rpx; }
+.day-expense { min-height: 24rpx; color: #14946e; font-size: 17rpx; }
+.selected-card { margin-top: 20rpx; padding-top: 24rpx; }
+.compact { padding: 38rpx 0; }
+.load-more { min-height: 76rpx; margin-top: 12rpx; display: flex; align-items: center; justify-content: center; color: #74819a; font-size: 21rpx; }
+.list-view.switching, .calendar-view.switching { animation: ledgerViewIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ledger-undo { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(142rpx + env(safe-area-inset-bottom)); z-index: 120; min-height: 76rpx; padding: 0 22rpx; display: flex; align-items: center; justify-content: space-between; border: 1rpx solid rgba(255,255,255,0.98); border-radius: 12rpx; color: #56627a; background: #fff; box-shadow: 0 14rpx 36rpx rgba(63,72,118,0.14); animation: undoIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ledger-undo > view:first-child { display: flex; gap: 12rpx; }
+.ledger-undo > view:first-child text:first-child { color: #8993a3; }
+.ledger-undo > view:last-child { min-width: 88rpx; min-height: 64rpx; display: flex; align-items: center; justify-content: center; color: #6679a8; font-weight: 650; }
+
+@keyframes ledgerGlint { from { transform: translateX(-110%); } to { transform: translateX(120%); } }
+@keyframes ledgerViewIn { from { opacity: 0.25; transform: translateY(10rpx); } to { opacity: 1; transform: translateY(0); } }
+@keyframes undoIn { from { opacity: 0; transform: translateY(18rpx) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .month-card::after, .list-view.switching, .calendar-view.switching, .ledger-undo { animation: none; } .flow-track view, .rank-track view, .transaction-row, .view-switch view { transition: none; } }

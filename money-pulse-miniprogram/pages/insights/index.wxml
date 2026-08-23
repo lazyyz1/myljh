@@ -1,0 +1,55 @@
+<view class="page-shell insight-page">
+  <view style="height: {{statusBarHeight}}px"></view>
+  <view class="page-head">
+    <view><view class="page-title">财务洞察</view><view class="page-subtitle">解释变化，也给出下一步</view></view>
+    <view class="score-pill"><text>健康分</text><text class="strong money">{{summary.healthScore}}</text></view>
+  </view>
+
+  <view class="trend-card">
+    <view class="trend-head">
+      <view><text>资金状态</text><text class="strong">{{summary.forecast >= 0 ? '稳健' : '需关注'}}</text></view>
+      <view class="periods"><text class="{{period === 7 ? 'active' : ''}}" data-value="7" bindtap="changePeriod">7日</text><text class="{{period === 30 ? 'active' : ''}}" data-value="30" bindtap="changePeriod">30日</text><text class="{{period === 90 ? 'active' : ''}}" data-value="90" bindtap="changePeriod">今年</text></view>
+    </view>
+    <canvas type="2d" id="insightChart" class="insight-chart"></canvas>
+    <view class="legend"><view class="legend-item"><view class="legend-line actual"></view><text>实际资金</text></view><view class="legend-item"><view class="legend-line forecast"></view><text>月底预测</text></view></view>
+    <view class="forecast-row"><text>预计月底结余</text><text class="strong money {{summary.forecast >= 0 ? 'amount-up' : 'amount-down'}}">¥{{summary.forecastText}}</text></view>
+  </view>
+
+  <view class="report-card card">
+    <view class="section-head"><view><view class="report-kicker">智能本月报告</view><view class="section-title">你的现金流摘要</view></view><view class="report-mark">分析</view></view>
+    <view class="report-line"><text>发生了什么</text><view>{{report.event}}</view></view>
+    <view class="report-line"><text>主要原因</text><view>{{report.reason}}</view></view>
+    <view class="report-line"><text>可能结果</text><view>{{report.result}}</view></view>
+    <view class="report-line action"><text>建议行动</text><view>{{report.action}}</view></view>
+  </view>
+
+  <view class="card ranking-card">
+    <view class="section-head"><view class="section-title">消费排行</view><view class="section-link" bindtap="goLedger">查看流水 ></view></view>
+    <view wx:if="{{categories.length}}">
+      <view class="rank-row" wx:for="{{categories}}" wx:key="name">
+        <view class="rank-index">{{item.rank}}</view>
+        <view class="rank-main"><view><text>{{item.name}}</text><text class="strong">{{item.share}}%</text></view><view class="rank-track"><view style="width: {{item.rate}}%"></view></view></view>
+        <view class="rank-value money">¥{{item.amountText}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty-state compact">暂无消费数据</view>
+  </view>
+
+  <view class="card risk-card">
+    <view class="section-head"><view class="section-title">风险监控</view><view class="section-link" bindtap="goBudget">预算设置 ></view></view>
+    <view class="risk-row" wx:for="{{risks}}" wx:key="title">
+      <view class="risk-dot {{item.level}}"></view>
+      <view><text class="strong">{{item.title}}</text><text>{{item.copy}}</text></view>
+    </view>
+  </view>
+
+  <view class="feature-block">
+    <view class="section-head"><view class="section-title">功能中心</view><view class="section-link">常用入口</view></view>
+    <view class="feature-list">
+      <view class="feature-row" data-type="report" bindtap="openFeature"><view class="feature-icon tone-blue"><image src="/assets/icons/chart-no-axes-combined.svg" mode="aspectFit" /></view><view><text>账本中心</text><text>月度图表、排行与全部流水</text></view><image class="feature-arrow" src="/assets/icons/chevron-right.svg" /></view>
+      <view class="feature-row" data-type="budget" bindtap="openFeature"><view class="feature-icon tone-cyan"><image src="/assets/icons/target.svg" mode="aspectFit" /></view><view><text>预算管理</text><text>设置额度并查看使用进度</text></view><image class="feature-arrow" src="/assets/icons/chevron-right.svg" /></view>
+      <view class="feature-row" data-type="goals" bindtap="openFeature"><view class="feature-icon tone-rose"><image src="/assets/icons/piggy-bank.svg" mode="aspectFit" /></view><view><text>储蓄目标</text><text>管理目标与阶段进度</text></view><image class="feature-arrow" src="/assets/icons/chevron-right.svg" /></view>
+      <view class="feature-row" data-type="mortgage" bindtap="openFeature"><view class="feature-icon tone-violet"><image src="/assets/icons/house.svg" mode="aspectFit" /></view><view><text>房贷计算器</text><text>等额本息与利息估算</text></view><image class="feature-arrow" src="/assets/icons/chevron-right.svg" /></view>
+    </view>
+  </view>
+</view>
